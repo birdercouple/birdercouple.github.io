@@ -27,57 +27,153 @@
 .species-jumplist a .count {
   color: rgba(255, 255, 255, 0.3);
 }
-.species-section {
-  scroll-margin-top: 90px;
-  padding: 0 0 10px;
+/* ---------- Species cards (group pages, species.html) ----------
+   One card per species on a column grid, packed densely. build_site.py gives
+   each card a width per breakpoint (xl-w3 = 3 columns wide on large screens)
+   and marks photos that span 2x2 (-lead; 2x3 for a portrait, .lead-portrait)
+   or two rows (-tall) so every card's
+   rows come out full. Tiles are 4:3; portraits are cropped (photos.json "crop"
+   sets the position) unless they get a tall slot. */
+.species-cards .cards-wrap {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 10px 24px 20px;
 }
-.species-section h3 {
+.species-cards .cards {
+  display: grid;
+  gap: 16px;
+  grid-auto-flow: row dense;
+  align-items: start;
+  margin-bottom: 30px;
+}
+.species-cards .card {
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(200, 149, 60, 0.22);
+  border-radius: 6px;
+  padding: 12px;
+  scroll-margin-top: 90px;
+}
+.species-cards .card h3 {
   color: #fff;
   font-family: var(--font-secondary);
   font-style: italic;
   font-weight: 400;
-  font-size: 24px;
-  border-bottom: 1px solid rgba(200, 149, 60, 0.25);
-  padding: 0 0 10px;
-  margin: 0 0 24px;
+  font-size: 20px;
+  margin: 0 0 10px;
   display: flex;
   align-items: baseline;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 4px 10px;
 }
-.species-section h3 .species-count {
+.species-cards .card h3 .species-count {
   font-family: var(--font-primary);
   font-style: normal;
-  font-size: 12px;
+  font-size: 11px;
   letter-spacing: 1px;
   text-transform: uppercase;
   color: rgba(255, 255, 255, 0.35);
 }
-.species-section h3 .species-group {
+.species-cards .card h3 .species-group {
   margin-left: auto;
   font-family: var(--font-primary);
   font-style: normal;
   font-size: 12px;
   letter-spacing: 0.5px;
 }
-.species-section h3 .species-group a {
+.species-cards .card h3 .species-group a {
   color: rgba(255, 255, 255, 0.4);
 }
-.species-section h3 .species-group a:hover {
+.species-cards .card h3 .species-group a:hover {
   color: var(--color-primary);
 }
-
-/* ---------- Uniform grid (group pages, species.html) ----------
-   main.js tags tall images with --portrait, which main.css gives a tall,
-   letterboxed 9:16 box. Here every tile is 4:3: portraits are cropped to
-   fill (the full photo still opens in the lightbox). The default crop sits
-   slightly above centre; photos.json can set a per-photo "crop" (applied as
-   an inline object-position) to keep the bird's head in view. */
-#gallery.gallery--uniform .gallery-item.gallery-item--portrait {
+.species-cards .photos {
+  display: grid;
+  gap: 8px;
+  grid-auto-flow: row dense;
+}
+.species-cards .ph {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #111;
   aspect-ratio: 4 / 3;
 }
-#gallery.gallery--uniform .gallery-item.gallery-item--portrait img {
+.species-cards .ph img {
+  display: block;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center 35%;
+  transition: transform 0.5s ease;
+}
+.species-cards .ph:hover img {
+  transform: scale(1.04);
+}
+.species-cards .ph .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 10px 8px;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #fff;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.species-cards .ph:hover .cap {
+  opacity: 1;
+}
+@media (min-width: 1200px) {
+  .species-cards .cards { grid-template-columns: repeat(4, 1fr); }
+  .species-cards .card.xl-w1 { grid-column: span 1; }
+  .species-cards .card.xl-w1 .photos { grid-template-columns: repeat(1, 1fr); }
+  .species-cards .card.xl-w2 { grid-column: span 2; }
+  .species-cards .card.xl-w2 .photos { grid-template-columns: repeat(2, 1fr); }
+  .species-cards .card.xl-w3 { grid-column: span 3; }
+  .species-cards .card.xl-w3 .photos { grid-template-columns: repeat(3, 1fr); }
+  .species-cards .card.xl-w4 { grid-column: span 4; }
+  .species-cards .card.xl-w4 .photos { grid-template-columns: repeat(4, 1fr); }
+  .species-cards .ph.xl-lead { grid-column: span 2; grid-row: span 2; order: -2; }
+  .species-cards .ph.lead-portrait.xl-lead { grid-row: span 3; aspect-ratio: 8 / 9; }
+  .species-cards .ph.xl-tall { grid-row: span 2; aspect-ratio: auto; height: 100%; order: -1; }
+  .species-cards .ph.xl-tall img { object-position: center center; }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .species-cards .cards { grid-template-columns: repeat(3, 1fr); }
+  .species-cards .card.lg-w1 { grid-column: span 1; }
+  .species-cards .card.lg-w1 .photos { grid-template-columns: repeat(1, 1fr); }
+  .species-cards .card.lg-w2 { grid-column: span 2; }
+  .species-cards .card.lg-w2 .photos { grid-template-columns: repeat(2, 1fr); }
+  .species-cards .card.lg-w3 { grid-column: span 3; }
+  .species-cards .card.lg-w3 .photos { grid-template-columns: repeat(3, 1fr); }
+  .species-cards .ph.lg-lead { grid-column: span 2; grid-row: span 2; order: -2; }
+  .species-cards .ph.lead-portrait.lg-lead { grid-row: span 3; aspect-ratio: 8 / 9; }
+  .species-cards .ph.lg-tall { grid-row: span 2; aspect-ratio: auto; height: 100%; order: -1; }
+  .species-cards .ph.lg-tall img { object-position: center center; }
+}
+@media (min-width: 481px) and (max-width: 767.98px) {
+  .species-cards .cards { grid-template-columns: repeat(2, 1fr); }
+  .species-cards .card.sm-w1 { grid-column: span 1; }
+  .species-cards .card.sm-w1 .photos { grid-template-columns: repeat(1, 1fr); }
+  .species-cards .card.sm-w2 { grid-column: span 2; }
+  .species-cards .card.sm-w2 .photos { grid-template-columns: repeat(2, 1fr); }
+  .species-cards .ph.sm-lead { grid-column: span 2; grid-row: span 2; order: -2; }
+  .species-cards .ph.lead-portrait.sm-lead { grid-row: span 3; aspect-ratio: 8 / 9; }
+  .species-cards .ph.sm-tall { grid-row: span 2; aspect-ratio: auto; height: 100%; order: -1; }
+  .species-cards .ph.sm-tall img { object-position: center center; }
+}
+@media (max-width: 480.98px) {
+  .species-cards .cards { grid-template-columns: repeat(1, 1fr); }
+  .species-cards .card.xs-w1 { grid-column: span 1; }
+  .species-cards .card.xs-w1 .photos { grid-template-columns: repeat(1, 1fr); }
+  .species-cards .card.xs-w2 { grid-column: span 1; }
+  .species-cards .card.xs-w2 .photos { grid-template-columns: repeat(2, 1fr); }
+  .species-cards .ph.xs-lead { grid-column: span 2; grid-row: span 2; order: -2; }
+  .species-cards .ph.lead-portrait.xs-lead { grid-row: span 3; aspect-ratio: 8 / 9; }
+  .species-cards .ph.xs-tall { grid-row: span 2; aspect-ratio: auto; height: 100%; order: -1; }
+  .species-cards .ph.xs-tall img { object-position: center center; }
 }
 
 /* ---------- Home page grid ----------

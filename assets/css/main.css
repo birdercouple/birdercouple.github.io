@@ -1474,8 +1474,9 @@ h6 {
   text-shadow: 0 1px 6px rgba(0,0,0,0.6);
 }
 
-/* Inset photo shown beside the Kumortuli hero title */
-.hero_kumartuli .hero-inset {
+/* Inset photo shown beside the hero title (Kumortuli page, home page) */
+.hero_kumartuli .hero-inset,
+.hero .hero-inset {
   position: absolute;
   top: 50%;
   right: 4%;
@@ -1489,7 +1490,8 @@ h6 {
   z-index: 2;
 }
 
-.hero_kumartuli .hero-inset img {
+.hero_kumartuli .hero-inset img,
+.hero .hero-inset img {
   display: block;
   width: 100%;
   height: 100%;
@@ -1497,14 +1499,35 @@ h6 {
   object-position: 30% center;
 }
 
+/* Home page inset: 3:2 to show the whole photo; smaller on mid-size screens
+   so it stays clear of the (wider) hero text */
+.hero .hero-inset {
+  width: 320px;
+  aspect-ratio: 3 / 2;
+}
+
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .hero .hero-inset {
+    width: 230px;
+    right: 2%;
+  }
+}
+
 @media (max-width: 991px) {
-  .hero_kumartuli .hero-inset {
+  .hero_kumartuli .hero-inset,
+  .hero .hero-inset {
     top: auto;
     bottom: 16px;
     right: 16px;
     transform: none;
     width: 110px;
     border-width: 3px;
+  }
+}
+
+@media (max-width: 991px) {
+  .hero .hero-inset {
+    width: 140px;
   }
 }
 

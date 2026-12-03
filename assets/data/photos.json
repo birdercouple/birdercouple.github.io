@@ -5,8 +5,9 @@
     "  object-position used when a portrait photo is cropped into a 4:3 tile, e.g. \"12%\" keeps the top in view.",
     "home: ordered list of photos on index.html. Use {\"file\": ..., \"fill\": true} to crop a portrait to 4:3",
     "  in the top block; other portraits are shown full-size in the portrait block at the bottom.",
-    "species: maps each species folder to its display name and group. groups: order, titles and blurbs of",
-    "  the bird-group pages (optional 'cover' = photo used on the gallery.html overview card)."
+    "species: maps each species folder to its display name and group, plus an optional 'lead' (the photo shown large when the species card needs one). Photo order within a species = order in 'photos'. groups: order, titles and blurbs of",
+    "  the bird-group pages (optional 'cover' = photo used on the gallery.html overview card).",
+    "To reorder photos or pick the large photo by drag and drop: python3 scripts/edit_site.py"
   ],
   "groups": [
     {
@@ -67,11 +68,13 @@
     },
     "golden-eagle": {
       "name": "Golden Eagle",
-      "group": "raptors"
+      "group": "raptors",
+      "lead": "golden-eagle/golden_eagle3.jpg"
     },
     "black-kite": {
       "name": "Black Kite",
-      "group": "raptors"
+      "group": "raptors",
+      "lead": "black-kite/black_kite5.jpg"
     },
     "white-tailed-kite": {
       "name": "White-Tailed Kite",
@@ -87,7 +90,8 @@
     },
     "red-shouldered-hawk": {
       "name": "Red-Shouldered Hawk",
-      "group": "raptors"
+      "group": "raptors",
+      "lead": "red-shouldered-hawk/red_shouldered_hawk6.jpg"
     },
     "swainsons-hawk": {
       "name": "Swainson's Hawk",
@@ -111,11 +115,13 @@
     },
     "spotted-owlet": {
       "name": "Spotted Owlet",
-      "group": "raptors"
+      "group": "raptors",
+      "lead": "spotted-owlet/spotted_owlet5.jpg"
     },
     "annas-hummingbird": {
       "name": "Anna's Hummingbird",
-      "group": "hummingbirds"
+      "group": "hummingbirds",
+      "lead": "annas-hummingbird/annas_hummingbird5.jpg"
     },
     "allens-hummingbird": {
       "name": "Allen's Hummingbird",
@@ -127,7 +133,8 @@
     },
     "great-blue-heron": {
       "name": "Great Blue Heron",
-      "group": "waders"
+      "group": "waders",
+      "lead": "great-blue-heron/great_blue_heron3.jpg"
     },
     "grey-heron": {
       "name": "Grey Heron",
@@ -143,7 +150,8 @@
     },
     "great-egret": {
       "name": "Great Egret",
-      "group": "waders"
+      "group": "waders",
+      "lead": "great-egret/great_egret1.jpg"
     },
     "medium-egret": {
       "name": "Medium Egret",
@@ -155,7 +163,8 @@
     },
     "painted-stork": {
       "name": "Painted Stork",
-      "group": "waders"
+      "group": "waders",
+      "lead": "painted-stork/painted_stork14.jpg"
     },
     "sandhill-crane": {
       "name": "Sandhill Crane",
@@ -183,7 +192,8 @@
     },
     "mallard": {
       "name": "Mallard",
-      "group": "waterbirds"
+      "group": "waterbirds",
+      "lead": "mallard/mallard2.jpg"
     },
     "muscovy-duck": {
       "name": "Muscovy Duck",
@@ -207,11 +217,13 @@
     },
     "american-white-pelican": {
       "name": "American White Pelican",
-      "group": "waterbirds"
+      "group": "waterbirds",
+      "lead": "american-white-pelican/american_white_pelican1.jpg"
     },
     "double-crested-cormorant": {
       "name": "Double-Crested Cormorant",
-      "group": "waterbirds"
+      "group": "waterbirds",
+      "lead": "double-crested-cormorant/double_crested_cormorant1.jpg"
     },
     "little-cormorant": {
       "name": "Little Cormorant",
@@ -251,15 +263,18 @@
     },
     "black-rumped-flameback": {
       "name": "Black-Rumped Flameback",
-      "group": "woodpeckers"
+      "group": "woodpeckers",
+      "lead": "black-rumped-flameback/black_rumped_flameback2.jpg"
     },
     "blue-throated-barbet": {
       "name": "Blue-Throated Barbet",
-      "group": "woodpeckers"
+      "group": "woodpeckers",
+      "lead": "blue-throated-barbet/blue_throated_barbet6.jpg"
     },
     "lineated-barbet": {
       "name": "Lineated Barbet",
-      "group": "woodpeckers"
+      "group": "woodpeckers",
+      "lead": "lineated-barbet/lineated_barbet4.jpg"
     },
     "coppersmith-barbet": {
       "name": "Coppersmith Barbet",
@@ -267,11 +282,13 @@
     },
     "white-throated-kingfisher": {
       "name": "White-Throated Kingfisher",
-      "group": "woodpeckers"
+      "group": "woodpeckers",
+      "lead": "white-throated-kingfisher/white_throated_kingfisher9.jpg"
     },
     "stork-billed-kingfisher": {
       "name": "Stork-Billed Kingfisher",
-      "group": "woodpeckers"
+      "group": "woodpeckers",
+      "lead": "stork-billed-kingfisher/stork_billed_kingfisher1.jpg"
     },
     "green-bee-eater": {
       "name": "Green Bee-Eater",
@@ -303,7 +320,8 @@
     },
     "rufous-treepie": {
       "name": "Rufous Treepie",
-      "group": "corvids"
+      "group": "corvids",
+      "lead": "rufous-treepie/rufous_treepie3.jpg"
     },
     "rock-dove": {
       "name": "Rock Dove",
@@ -335,7 +353,8 @@
     },
     "rose-ringed-parakeet": {
       "name": "Rose-Ringed Parakeet",
-      "group": "doves-parrots"
+      "group": "doves-parrots",
+      "lead": "rose-ringed-parakeet/rose_ringed_parakeet4.jpg"
     },
     "asian-koel": {
       "name": "Asian Koel",
@@ -347,7 +366,8 @@
     },
     "indian-peafowl": {
       "name": "Indian Peafowl",
-      "group": "doves-parrots"
+      "group": "doves-parrots",
+      "lead": "indian-peafowl/indian_peafowl3.jpg"
     },
     "wild-turkey": {
       "name": "Wild Turkey",
@@ -371,7 +391,8 @@
     },
     "lesser-goldfinch": {
       "name": "Lesser Goldfinch",
-      "group": "finches"
+      "group": "finches",
+      "lead": "lesser-goldfinch/lesser_goldfinch3.jpg"
     },
     "house-finch": {
       "name": "House Finch",
@@ -411,11 +432,13 @@
     },
     "spotted-towhee": {
       "name": "Spotted Towhee",
-      "group": "finches"
+      "group": "finches",
+      "lead": "spotted-towhee/spotted_towhee3.jpg"
     },
     "red-crested-cardinal": {
       "name": "Red-Crested Cardinal",
-      "group": "finches"
+      "group": "finches",
+      "lead": "red-crested-cardinal/red_crested_cardinal1.jpg"
     },
     "yellow-billed-cardinal": {
       "name": "Yellow-Billed Cardinal",
@@ -423,11 +446,13 @@
     },
     "black-hooded-oriole": {
       "name": "Black-Hooded Oriole",
-      "group": "orioles"
+      "group": "orioles",
+      "lead": "black-hooded-oriole/black_hooded_oriole2.jpg"
     },
     "black-naped-oriole": {
       "name": "Black-Naped Oriole",
-      "group": "orioles"
+      "group": "orioles",
+      "lead": "black-naped-oriole/black_naped_oriole3.jpg"
     },
     "bullocks-oriole": {
       "name": "Bullock's Oriole",
@@ -463,7 +488,8 @@
     },
     "western-bluebird": {
       "name": "Western Bluebird",
-      "group": "songbirds"
+      "group": "songbirds",
+      "lead": "western-bluebird/western_bluebird1.jpg"
     },
     "american-robin": {
       "name": "American Robin",
@@ -475,11 +501,13 @@
     },
     "siberian-stonechat": {
       "name": "Siberian Stonechat",
-      "group": "songbirds"
+      "group": "songbirds",
+      "lead": "siberian-stonechat/siberian_stonechat5.jpg"
     },
     "blyth-paradise-flycatcher": {
       "name": "Blyth's Paradise Flycatcher",
-      "group": "songbirds"
+      "group": "songbirds",
+      "lead": "blyth-paradise-flycatcher/blyth_paradise_flycatcher2.jpg"
     },
     "verditer-flycatcher": {
       "name": "Verditer Flycatcher",
@@ -491,7 +519,8 @@
     },
     "black-drongo": {
       "name": "Black Drongo",
-      "group": "songbirds"
+      "group": "songbirds",
+      "lead": "black-drongo/black_drongo1.jpg"
     },
     "long-tailed-shrike": {
       "name": "Long-Tailed Shrike",
@@ -544,15 +573,57 @@
     "warbling-white-eye": {
       "name": "Warbling White-Eye",
       "group": "songbirds"
+    },
+    "citrine-wagtail": {
+      "name": "Citrine Wagtail",
+      "group": "songbirds",
+      "lead": "citrine-wagtail/citrine_wagtail1.jpg"
+    },
+    "white-wagtail": {
+      "name": "White Wagtail",
+      "group": "songbirds"
+    },
+    "tricoloured-munia": {
+      "name": "Tricoloured Munia",
+      "group": "finches"
+    },
+    "grey-headed-swamphen": {
+      "name": "Grey-Headed Swamphen",
+      "group": "waders"
+    },
+    "eurasian-hoopoe": {
+      "name": "Eurasian Hoopoe",
+      "group": "woodpeckers"
+    },
+    "asian-openbill": {
+      "name": "Asian Openbill",
+      "group": "waders"
+    },
+    "bengal-bushlark": {
+      "name": "Bengal Bushlark",
+      "group": "songbirds"
     }
   },
   "home": [
+    "tricoloured-munia/tricoloured_munia1.jpg",
+    "spotted-owlet/spotted_owlet5.jpg",
+    "siberian-stonechat/siberian_stonechat5.jpg",
+    "painted-stork/painted_stork14.jpg",
+    "grey-headed-swamphen/grey_headed_swamphen1.jpg",
+    "eurasian-hoopoe/eurasian_hoopoe1.jpg",
+    "citrine-wagtail/citrine_wagtail1.jpg",
+    {
+      "file": "spotted-owlet/spotted_owlet6.jpg",
+      "fill": true
+    },
+    "bengal-bushlark/bengal_bushlark2.jpg",
+    "asian-openbill/asian_openbill1.jpg",
     {
       "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher1.jpg",
       "fill": true
     },
     "rufous-treepie/rufous_treepie5.jpg",
-    "black-kite/black_kite6.jpg",
+    "black-kite/black_kite5.jpg",
     {
       "file": "rose-ringed-parakeet/rose_ringed_parakeet4.jpg",
       "fill": true
@@ -578,10 +649,10 @@
     "black-naped-oriole/black_naped_oriole3.jpg",
     "yellow-footed-green-pigeon/yellow_footed_green_pigeon1.jpg",
     "common-myna/common_myna3.jpg",
-    "allens-hummingbird/allens_hummingbird6.jpg",
+    "allens-hummingbird/allens_hummingbird5.jpg",
     "annas-hummingbird/annas_hummingbird5.jpg",
     "lineated-barbet/lineated_barbet3.jpg",
-    "white-throated-kingfisher/white_throated_kingfisher_top.jpg",
+    "white-throated-kingfisher/white_throated_kingfisher9.jpg",
     "white-crowned-sparrow/white_crowned_sparrow1.jpg",
     "blue-throated-barbet/blue_throated_barbet4.jpg",
     "painted-stork/painted_stork2.jpg",
@@ -590,10 +661,10 @@
     "asian-koel/asian_koel1.jpg",
     "eurasian-collared-dove/eurasian_collared_dove1.jpg",
     "oriental-magpie-robin/oriental_magpie_robin1.jpg",
-    "california-scrub-jay/california_scrub-jay3.jpg",
-    "california-scrub-jay/california_scrub-jay6.jpg",
+    "california-scrub-jay/california_scrub_jay3.jpg",
+    "california-scrub-jay/california_scrub_jay5.jpg",
     "white-crowned-sparrow/white_crowned_sparrow2.jpg",
-    "java-sparrow/java_sparrow6.jpg",
+    "java-sparrow/java_sparrow4.jpg",
     "black-hooded-oriole/black_hooded_oriole5.jpg",
     "western-bluebird/western_bluebird7.jpg",
     "western-bluebird/western_bluebird11.jpg",
@@ -602,7 +673,7 @@
     "lesser-goldfinch/lesser_goldfinch4.jpg",
     "yellow-billed-cardinal/yellow_billed_cardinal1.jpg",
     "mallard/mallard2.jpg",
-    "black-phoebe/black_phoebe2.jpg",
+    "black-phoebe/black_phoebe1.jpg",
     "spotted-towhee/spotted_towhee3.jpg",
     "indian-pond-heron/indian_pond_heron1.jpg",
     "indian-peafowl/indian_peafowl3.jpg",
@@ -641,24 +712,28 @@
       "caption": "Acorn Woodpecker"
     },
     {
-      "file": "allens-hummingbird/allens_hummingbird2.jpg",
+      "file": "allens-hummingbird/allens_hummingbird1.jpg",
       "caption": "Allen's Hummingbird, UCSC Arboretum, Santa Cruz, April 2023"
     },
     {
-      "file": "allens-hummingbird/allens_hummingbird3.jpg",
+      "file": "allens-hummingbird/allens_hummingbird2.jpg",
       "caption": "Allen's Hummingbird, UCSC Arboretum, Santa Cruz"
     },
     {
-      "file": "allens-hummingbird/allens_hummingbird4.jpg",
+      "file": "allens-hummingbird/allens_hummingbird3.jpg",
       "caption": "Allen's Hummingbird, UCSC Arboretum, Santa Cruz, April 2023"
     },
     {
-      "file": "allens-hummingbird/allens_hummingbird5.jpg",
+      "file": "allens-hummingbird/allens_hummingbird4.jpg",
       "caption": "Allen's Hummingbird"
     },
     {
-      "file": "allens-hummingbird/allens_hummingbird6.jpg",
+      "file": "allens-hummingbird/allens_hummingbird5.jpg",
       "caption": "Allen's Hummingbird, UCSC Arboretum, Santa Cruz, CA, April 2023"
+    },
+    {
+      "file": "allens-hummingbird/allens_hummingbird6.jpg",
+      "caption": "Allen's Hummingbird"
     },
     {
       "file": "allens-hummingbird/allens_hummingbird7.jpg",
@@ -670,11 +745,7 @@
     },
     {
       "file": "allens-hummingbird/allens_hummingbird9.jpg",
-      "caption": "Allen's Hummingbird"
-    },
-    {
-      "file": "allens-hummingbird/allens_hummingbird10.jpg",
-      "caption": "Allen's Hummingbird"
+      "caption": "Allen's Hummingbird, UCSC Arboretum, Santa Cruz, CA, May 2021"
     },
     {
       "file": "american-avocet/american_avocet1.jpg",
@@ -709,12 +780,24 @@
       "caption": "American Robin, Cannery Park, Sunnyvale"
     },
     {
+      "file": "american-robin/american_robin3.jpg",
+      "caption": "American Robin, Apr 2021"
+    },
+    {
+      "file": "american-robin/american_robin4.jpg",
+      "caption": "American Robin, Apr 2021"
+    },
+    {
       "file": "american-white-pelican/american_white_pelican1.jpg",
       "caption": "American White Pelican, Sandy Wool Lake, Milpitas, Feb 2024"
     },
     {
       "file": "american-white-pelican/american_white_pelican2.jpg",
       "caption": "American White Pelican"
+    },
+    {
+      "file": "american-white-pelican/american_white_pelican3.jpg",
+      "caption": "American White Pelican, Jul 2021"
     },
     {
       "file": "annas-hummingbird/annas_hummingbird2.jpg",
@@ -746,23 +829,31 @@
     },
     {
       "file": "annas-hummingbird/annas_hummingbird9.jpg",
-      "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, May 2021"
-    },
-    {
-      "file": "annas-hummingbird/annas_hummingbird10.jpg",
       "caption": "Anna's Hummingbird, Natural Bridges State Beach, Santa Cruz"
     },
     {
-      "file": "annas-hummingbird/annas_hummingbird11.jpg",
+      "file": "annas-hummingbird/annas_hummingbird10.jpg",
       "caption": "Anna's Hummingbird, Sunnyvale"
+    },
+    {
+      "file": "annas-hummingbird/annas_hummingbird11.jpg",
+      "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, May 2021"
     },
     {
       "file": "annas-hummingbird/annas_hummingbird12.jpg",
       "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, May 2021"
     },
     {
+      "file": "annas-hummingbird/annas_hummingbird1.jpg",
+      "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, CA, May 2021"
+    },
+    {
       "file": "annas-hummingbird/annas_hummingbird13.jpg",
-      "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, May 2021"
+      "caption": "Anna's Hummingbird, Apr 2021"
+    },
+    {
+      "file": "annas-hummingbird/annas_hummingbird14.jpg",
+      "caption": "Anna's Hummingbird, Apr 2021"
     },
     {
       "file": "asian-koel/asian_koel1.jpg",
@@ -795,6 +886,10 @@
     {
       "file": "asian-koel/asian_koel8.jpg",
       "caption": "Asian Koel (female), Rabindra Sarobar, Kolkata, India, Oct 2025"
+    },
+    {
+      "file": "asian-koel/asian_koel9.jpg",
+      "caption": "Asian Koel, Gariahat, Kolkata, India, Dec 2021"
     },
     {
       "file": "asian-pied-starling/asian_pied_starling1.jpg",
@@ -844,18 +939,14 @@
     },
     {
       "file": "black-kite/black_kite4.jpg",
-      "caption": "Black Kite"
+      "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Nov 2026"
     },
     {
       "file": "black-kite/black_kite5.jpg",
       "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Nov 2026"
     },
     {
-      "file": "black-kite/black_kite6.jpg",
-      "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Nov 2026"
-    },
-    {
-      "file": "black-phoebe/black_phoebe2.jpg",
+      "file": "black-phoebe/black_phoebe1.jpg",
       "caption": "Black Phoebe, Cannery Park, Sunnyvale, CA, Feb 2022"
     },
     {
@@ -897,6 +988,18 @@
     {
       "file": "black-hooded-oriole/black_hooded_oriole7.jpg",
       "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole8.jpg",
+      "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2021"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole9.jpg",
+      "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Jan 2024"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole10.jpg",
+      "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2021"
     },
     {
       "file": "black-naped-oriole/black_naped_oriole1.jpg",
@@ -953,14 +1056,14 @@
       "caption": "Blue-Throated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
     {
-      "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher1.jpg",
-      "caption": "Blyth's Paradise Flycatcher, Rabindra Sarobar, Kolkata, India, Nov 2026",
-      "crop": "12%"
-    },
-    {
       "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher2.jpg",
       "caption": "Blyth's Paradise Flycatcher, Rabindra Sarobar, Kolkata, India, Nov 2026",
       "crop": "10%"
+    },
+    {
+      "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher1.jpg",
+      "caption": "Blyth's Paradise Flycatcher, Rabindra Sarobar, Kolkata, India, Nov 2026",
+      "crop": "12%"
     },
     {
       "file": "brewers-blackbird/brewers_blackbird1.jpg",
@@ -1007,23 +1110,23 @@
       "caption": "California Quail, Belle de Jour Inn, Healdsburg, CA"
     },
     {
-      "file": "california-scrub-jay/california_scrub-jay1.jpg",
+      "file": "california-scrub-jay/california_scrub_jay1.jpg",
       "caption": "California Scrub-Jay, Windy Hill Open Space Preserve, Portola Valley"
     },
     {
-      "file": "california-scrub-jay/california_scrub-jay2.jpg",
+      "file": "california-scrub-jay/california_scrub_jay2.jpg",
       "caption": "California Scrub-Jay, Ulistac Natural Area, Santa Clara"
     },
     {
-      "file": "california-scrub-jay/california_scrub-jay3.jpg",
+      "file": "california-scrub-jay/california_scrub_jay3.jpg",
       "caption": "California Scrub-Jay, Ulistac Natural Area, CA, Nov 2022"
     },
     {
-      "file": "california-scrub-jay/california_scrub-jay5.jpg",
+      "file": "california-scrub-jay/california_scrub_jay4.jpg",
       "caption": "California Scrub-Jay, UCSC Arboretum, Santa Cruz, May 2021"
     },
     {
-      "file": "california-scrub-jay/california_scrub-jay6.jpg",
+      "file": "california-scrub-jay/california_scrub_jay5.jpg",
       "caption": "California Scrub-Jay, Ulistac Natural Area, CA, Nov 2022"
     },
     {
@@ -1197,11 +1300,7 @@
       "caption": "Great Egret, Shoreline, Mountain View"
     },
     {
-      "file": "great-egret/great_egret5.jpg",
-      "caption": "Great Egret"
-    },
-    {
-      "file": "great-egret/great_egret6.jpg",
+      "file": "great-egret/great_egret4.jpg",
       "caption": "Great Egret"
     },
     {
@@ -1248,6 +1347,10 @@
     {
       "file": "green-bee-eater/green_bee_eater2.jpg",
       "caption": "Green Bee-Eater, Chintamani Kar Bird Sanctuary, Kolkata, India"
+    },
+    {
+      "file": "green-bee-eater/green_bee_eater3.jpg",
+      "caption": "Green Bee-Eater, Baruipur Birding Place, Kolkata, India, Dec 2026"
     },
     {
       "file": "grey-heron/grey_heron1.jpg",
@@ -1311,11 +1414,11 @@
       "caption": "Java Sparrow, Royal Kona Resort, Kailua-Kona, Hawaii, July 2022"
     },
     {
-      "file": "java-sparrow/java_sparrow4.jpg",
+      "file": "java-sparrow/java_sparrow3.jpg",
       "caption": "Java Sparrow, Royal Kona Resort, Kailua-Kona, Hawaii, July 2022"
     },
     {
-      "file": "java-sparrow/java_sparrow6.jpg",
+      "file": "java-sparrow/java_sparrow4.jpg",
       "caption": "Java Sparrow, Royal Kona Resort, Kailua-Kona, Hawaii, July 2022"
     },
     {
@@ -1327,12 +1430,12 @@
       "caption": "Jungle Babbler, Chintamani Kar Bird Sanctuary, Kolkata, India"
     },
     {
-      "file": "lesser-goldfinch/lesser_goldfinch1.jpg",
-      "caption": "Lesser Goldfinch"
-    },
-    {
       "file": "lesser-goldfinch/lesser_goldfinch2.jpg",
       "caption": "Lesser Goldfinch, Ulistac, Santa Clara, May 2024"
+    },
+    {
+      "file": "lesser-goldfinch/lesser_goldfinch1.jpg",
+      "caption": "Lesser Goldfinch"
     },
     {
       "file": "lesser-goldfinch/lesser_goldfinch3.jpg",
@@ -1367,6 +1470,14 @@
       "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, Oct 2025"
     },
     {
+      "file": "lineated-barbet/lineated_barbet5.jpg",
+      "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, Jan 2024"
+    },
+    {
+      "file": "lineated-barbet/lineated_barbet6.jpg",
+      "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
       "file": "little-cormorant/little_cormorant1.jpg",
       "caption": "Little Cormorant, Rabindra Sarobar, Kolkata, India, Sept 2022",
       "crop": "20%"
@@ -1376,13 +1487,12 @@
       "caption": "Little Cormorant"
     },
     {
-      "file": "little-cormorant/little_cormorant3.jpg",
-      "caption": "Little Cormorant",
-      "crop": "10%"
-    },
-    {
       "file": "long-tailed-shrike/long_tailed_shrike1.jpg",
       "caption": "Long-Tailed Shrike, Sonar Bangla, Kolkata, India, Jan 2025"
+    },
+    {
+      "file": "long-tailed-shrike/long_tailed_shrike2.jpg",
+      "caption": "Long-Tailed Shrike, Baruipur Birding Place, Kolkata, India, Dec 2026"
     },
     {
       "file": "mallard/mallard1.jpg",
@@ -1414,6 +1524,10 @@
       "caption": "Mourning Dove"
     },
     {
+      "file": "mourning-dove/mourning_dove3.jpg",
+      "caption": "Mourning Dove, Apr 2021"
+    },
+    {
       "file": "muscovy-duck/muscovy_duck1.jpg",
       "caption": "Muscovy Duck, Maui's Garden of Eden, Hawaii, Jan 2016"
     },
@@ -1430,12 +1544,28 @@
       "caption": "Northern Flicker, Pleasanton Ridge Regional Park, CA"
     },
     {
+      "file": "northern-flicker/northern_flicker3.jpg",
+      "caption": "Northern Flicker, Pleasanton Ridge Regional Park, CA, Apr 2021"
+    },
+    {
+      "file": "northern-flicker/northern_flicker4.jpg",
+      "caption": "Northern Flicker, Pleasanton Ridge Regional Park, CA, Apr 2021"
+    },
+    {
+      "file": "northern-flicker/northern_flicker5.jpg",
+      "caption": "Northern Flicker, Pleasanton Ridge Regional Park, CA, Apr 2021"
+    },
+    {
       "file": "northern-mockingbird/northern_mockingbird1.jpg",
       "caption": "Northern Mockingbird, San Jose Gurdwara"
     },
     {
       "file": "northern-mockingbird/northern_mockingbird3.jpg",
       "caption": "Northern Mockingbird, Ulistac, Santa Clara, May 2024"
+    },
+    {
+      "file": "northern-mockingbird/northern_mockingbird2.jpg",
+      "caption": "Northern Mockingbird, Ulistac Natural Area, Santa Clara, Mar 2021"
     },
     {
       "file": "oriental-darter/oriental_darter1.jpg",
@@ -1454,16 +1584,16 @@
       "caption": "Pacific Golden-Plover, Honolulu, Hawaii"
     },
     {
+      "file": "painted-stork/painted_stork3.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Oct 2022"
+    },
+    {
       "file": "painted-stork/painted_stork1.jpg",
       "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2021"
     },
     {
       "file": "painted-stork/painted_stork2.jpg",
       "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2021"
-    },
-    {
-      "file": "painted-stork/painted_stork3.jpg",
-      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Oct 2022"
     },
     {
       "file": "painted-stork/painted_stork4.jpg",
@@ -1498,6 +1628,18 @@
       "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Jan 2025"
     },
     {
+      "file": "painted-stork/painted_stork12.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork13.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork14.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
       "file": "peregrine-falcon/peregrine_falcon1.jpg",
       "caption": "Peregrine Falcon, Piso Beach Pier, CA"
     },
@@ -1514,11 +1656,11 @@
       "caption": "Purple Sunbird (female), Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
     {
-      "file": "red-crested-cardinal/red_crested_cardinal1.jpg",
+      "file": "red-crested-cardinal/red_crested_cardinal2.jpg",
       "caption": "Red-Crested Cardinal, Turtle Bay Beach, Hawaii, Jan 2023"
     },
     {
-      "file": "red-crested-cardinal/red_crested_cardinal2.jpg",
+      "file": "red-crested-cardinal/red_crested_cardinal1.jpg",
       "caption": "Red-Crested Cardinal, Turtle Bay Beach, Hawaii, Jan 2023"
     },
     {
@@ -1528,6 +1670,10 @@
     {
       "file": "red-shouldered-hawk/red_shouldered_hawk2.jpg",
       "caption": "Red-Shouldered Hawk, Cupertino, CA"
+    },
+    {
+      "file": "red-shouldered-hawk/red_shouldered_hawk6.jpg",
+      "caption": "Red-Shouldered Hawk, Wavecrest Open Space, Half Moon Bay, CA, Nov 2020"
     },
     {
       "file": "red-shouldered-hawk/red_shouldered_hawk3.jpg",
@@ -1614,6 +1760,14 @@
       "crop": "12%"
     },
     {
+      "file": "rose-ringed-parakeet/rose_ringed_parakeet1.jpg",
+      "caption": "Rose-Ringed Parakeet, Rabindra Sarobar, Kolkata, India, Dec 2021"
+    },
+    {
+      "file": "rose-ringed-parakeet/rose_ringed_parakeet6.jpg",
+      "caption": "Rose-Ringed Parakeet, Rabindra Sarobar, Kolkata, India, Jan 2024"
+    },
+    {
       "file": "rufous-treepie/rufous_treepie1.jpg",
       "caption": "Rufous Treepie, Rabindra Sarobar, Kolkata, India, Dec 2021",
       "crop": "15%"
@@ -1673,6 +1827,18 @@
       "caption": "Siberian Stonechat"
     },
     {
+      "file": "siberian-stonechat/siberian_stonechat3.jpg",
+      "caption": "Siberian Stonechat, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "siberian-stonechat/siberian_stonechat4.jpg",
+      "caption": "Siberian Stonechat, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "siberian-stonechat/siberian_stonechat5.jpg",
+      "caption": "Siberian Stonechat, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
       "file": "snow-goose/snow_goose1.jpg",
       "caption": "Snow Goose, Vasona Lake County Park, Los Gatos"
     },
@@ -1689,6 +1855,10 @@
       "caption": "Snowy Egret, Coyote Hills Regional Park, Fremont"
     },
     {
+      "file": "snowy-egret/snowy_egret4.jpg",
+      "caption": "Snowy Egret, Shoreline, Mountain View, Nov 2020"
+    },
+    {
       "file": "snowy-owl/snowy_owl1.jpg",
       "caption": "Tundra, the male Snowy Owl, Northwest Trek Wildlife Park, Eatonville, WA, June 2025"
     },
@@ -1703,6 +1873,27 @@
     {
       "file": "spotted-owlet/spotted_owlet1.jpg",
       "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India"
+    },
+    {
+      "file": "spotted-owlet/spotted_owlet2.jpg",
+      "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "spotted-owlet/spotted_owlet3.jpg",
+      "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "spotted-owlet/spotted_owlet4.jpg",
+      "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "spotted-owlet/spotted_owlet5.jpg",
+      "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "spotted-owlet/spotted_owlet6.jpg",
+      "caption": "Spotted Owlet, Rabindra Sarobar, Kolkata, India, Nov 2026",
+      "crop": "25%"
     },
     {
       "file": "spotted-towhee/spotted_towhee1.jpg",
@@ -1727,6 +1918,22 @@
     {
       "file": "stellers-jay/stellers_jay3.jpg",
       "caption": "Steller's Jay, Alum Rock Park, San Jose, July 2022"
+    },
+    {
+      "file": "stellers-jay/stellers_jay4.jpg",
+      "caption": "Steller's Jay, Alum Rock Park, San Jose, Jul 2022"
+    },
+    {
+      "file": "stellers-jay/stellers_jay5.jpg",
+      "caption": "Steller's Jay, Alum Rock Park, San Jose, Jul 2022"
+    },
+    {
+      "file": "stellers-jay/stellers_jay6.jpg",
+      "caption": "Steller's Jay, Alum Rock Park, San Jose, Jul 2022"
+    },
+    {
+      "file": "stellers-jay/stellers_jay7.jpg",
+      "caption": "Steller's Jay, Alum Rock Park, San Jose, Jul 2022"
     },
     {
       "file": "stork-billed-kingfisher/stork_billed_kingfisher1.jpg",
@@ -1813,8 +2020,20 @@
       "caption": "Western Bluebird, Pleasanton Ridge Regional Park, CA, April 2021"
     },
     {
+      "file": "western-bluebird/western_bluebird12.jpg",
+      "caption": "Western Bluebird, Pleasanton Ridge Regional Park, CA, Apr 2021"
+    },
+    {
       "file": "western-gull/western_gull1.jpg",
       "caption": "Western Gull, Santa Cruz Beach, CA, May 2021"
+    },
+    {
+      "file": "western-gull/western_gull2.jpg",
+      "caption": "Western Gull, Jul 2021"
+    },
+    {
+      "file": "western-gull/western_gull3.jpg",
+      "caption": "Western Gull, Jul 2021"
     },
     {
       "file": "western-meadowlark/western_meadowlark1.jpg",
@@ -1825,7 +2044,7 @@
       "caption": "Western Meadowlark, Rancho San Vicente Open Space Preserve, San Jose"
     },
     {
-      "file": "white-breasted-waterhen/white_brested_waterhen1.jpg",
+      "file": "white-breasted-waterhen/white_breasted_waterhen1.jpg",
       "caption": "White-Breasted Waterhen, Rabindra Sarobar, Kolkata, India, May 2024"
     },
     {
@@ -1846,6 +2065,10 @@
     },
     {
       "file": "white-tailed-kite/white_tailed_kite2.jpg",
+      "caption": "White-Tailed Kite, Wavecrest Open Space, Half Moon Bay, CA, Nov 2020"
+    },
+    {
+      "file": "white-tailed-kite/white_tailed_kite3.jpg",
       "caption": "White-Tailed Kite, Wavecrest Open Space, Half Moon Bay, CA, Nov 2020"
     },
     {
@@ -1881,7 +2104,7 @@
       "caption": "White-Throated Kingfisher, Rabindra Sarobar, Kolkata, India, Oct 2025"
     },
     {
-      "file": "white-throated-kingfisher/white_throated_kingfisher_top.jpg",
+      "file": "white-throated-kingfisher/white_throated_kingfisher9.jpg",
       "caption": "White-Throated Kingfisher, Rabindra Sarobar, Kolkata, India, May 2024"
     },
     {
@@ -1927,6 +2150,70 @@
     {
       "file": "zebra-dove/zebra_dove2.jpg",
       "caption": "Zebra Dove, Honolulu, Hawaii, Jan 2023"
+    },
+    {
+      "file": "asian-openbill/asian_openbill1.jpg",
+      "caption": "Asian Openbill, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "bengal-bushlark/bengal_bushlark1.jpg",
+      "caption": "Bengal Bushlark, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "bengal-bushlark/bengal_bushlark2.jpg",
+      "caption": "Bengal Bushlark, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "citrine-wagtail/citrine_wagtail1.jpg",
+      "caption": "Citrine Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "citrine-wagtail/citrine_wagtail2.jpg",
+      "caption": "Citrine Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "citrine-wagtail/citrine_wagtail3.jpg",
+      "caption": "Citrine Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "eurasian-hoopoe/eurasian_hoopoe1.jpg",
+      "caption": "Eurasian Hoopoe, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "eurasian-hoopoe/eurasian_hoopoe2.jpg",
+      "caption": "Eurasian Hoopoe, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "eurasian-hoopoe/eurasian_hoopoe3.jpg",
+      "caption": "Eurasian Hoopoe, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "eurasian-hoopoe/eurasian_hoopoe4.jpg",
+      "caption": "Eurasian Hoopoe, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "grey-headed-swamphen/grey_headed_swamphen1.jpg",
+      "caption": "Grey-Headed Swamphen, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "grey-headed-swamphen/grey_headed_swamphen2.jpg",
+      "caption": "Grey-Headed Swamphen, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "tricoloured-munia/tricoloured_munia1.jpg",
+      "caption": "Tricoloured Munia, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "tricoloured-munia/tricoloured_munia2.jpg",
+      "caption": "Tricoloured Munia, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "white-wagtail/white_wagtail1.jpg",
+      "caption": "White Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "white-wagtail/white_wagtail2.jpg",
+      "caption": "White Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
     }
   ]
 }

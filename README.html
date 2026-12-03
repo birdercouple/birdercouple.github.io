@@ -113,15 +113,44 @@ page, run <code>python3 scripts/build_site.py</code> afterwards so they get thum
     --location "Rabindra Sarobar, Kolkata, India" \
     --group songbirds --name "Blyth's Paradise Flycatcher"</code></pre>
 
+<h2>Rearranging photos by drag and drop</h2>
+<p>To change the order of photos, or which photo is shown large, run the local editor:</p>
+<pre><code>python3 scripts/edit_site.py</code></pre>
+<p>It opens the site at <code>http://localhost:8800</code> with an edit bar at the bottom of the page (only there; the
+published site is not affected). Stop it with Ctrl+C.</p>
+<ul>
+  <li><strong>Bird-group pages and All Species</strong>: drag a photo onto another photo of the same species to move it
+      there. Drop it onto the large photo to make it that species' large photo.</li>
+  <li><strong>Deleting a photo</strong> (bird-group pages and All Species): hover over it and click the trash button. After you
+      confirm, the photo is moved to the macOS Trash (so it can be recovered), removed from <code>photos.json</code> and the home
+      page, and the species' remaining photos are renumbered 1, 2, 3&hellip; (links and thumbnails are updated). A photo that a
+      hand-written page uses (e.g. <code>catalog.html</code> or the home-page inset) can't be deleted until it's removed there.
+      <strong>Undo delete</strong> in the edit bar reverses the most recent delete (click again for earlier ones): the photo comes
+      back from the Trash with its old number, caption, position and home-page spot, and the renumbering is reversed. Use this rather
+      than Finder's &ldquo;Put Back&rdquo;, which can clash with a renumbered photo.</li>
+  <li><strong>Home page</strong>: drag photos to reorder them. Portraits shown uncropped stay in the block at the bottom.</li>
+</ul>
+<p>Each change is saved to <code>photos.json</code>, the site is rebuilt and the page reloads. Commit the changes as usual.</p>
+
+<h2>How the species cards are laid out</h2>
+<p>On the bird-group pages and <code>species.html</code> each species gets a card, and cards are packed so that a small
+card fills a gap at the end of a row (so the order is A&ndash;Z, except that a small species may move up a little). Each card
+is arranged so its rows are full: a card width that divides the number of photos, or else one photo shown large and/or one or
+two photos two rows tall (portraits first). This is worked out separately for large, medium and small screens.</p>
+
 <h2>Fine-tuning by hand</h2>
 <p>Edit <code>assets/data/photos.json</code>, then rebuild:</p>
 <pre><code>python3 scripts/build_site.py</code></pre>
 <p>What you can change there:</p>
 <ul>
   <li><strong>Captions</strong>: the <code>caption</code> of a photo in <code>photos</code>.</li>
-  <li><strong>Crop of a portrait photo</strong>: on the group pages and <code>species.html</code>, every tile is 4:3, so portrait
-      photos are cropped. Add <code>"crop": "12%"</code> to a photo to move the visible part toward the top (lower % = higher up)
-      so the bird's head stays in view. The full photo always opens when clicked.</li>
+  <li><strong>Order of a species' photos</strong>: the order of its entries in <code>photos</code>.</li>
+  <li><strong>Large photo of a species</strong>: add <code>"lead": "&lt;species&gt;/&lt;file&gt;.jpg"</code> to the species in
+      <code>species</code>. Without it, a photo featured on the home page is used, else the first landscape photo. A species
+      only shows a photo large when its number of photos needs it at the current screen width.</li>
+  <li><strong>Crop of a portrait photo</strong>: on the group pages and <code>species.html</code>, tiles are 4:3, so portrait
+      photos are cropped (unless they get a tall slot). Add <code>"crop": "12%"</code> to a photo to move the visible part toward
+      the top (lower % = higher up) so the bird's head stays in view. The full photo always opens when clicked.</li>
   <li><strong>Home page</strong>: the <code>home</code> list, in display order. A plain file name shows portraits full size in the
       portrait block at the bottom; <code>{"file": "...", "fill": true}</code> crops a portrait to 4:3 among the landscape photos at the top.</li>
   <li><strong>Bird groups</strong>: the <code>groups</code> list sets the group order, titles and descriptions. Add

@@ -1,2 +1,11 @@
 # full-size originals kept locally, not published
 assets/img/misc/*/originals/
+# drop-off folder for new photos waiting to be added (kept local, not published)
+assets/img/store/*
+!assets/img/store/.gitkeep
+
+# Python bytecode
+__pycache__/
+
+# local editor undo history
+scripts/.edit_undo.json
