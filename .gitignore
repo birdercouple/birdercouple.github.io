@@ -9,3 +9,7 @@ __pycache__/
 
 # local editor undo history
 scripts/.edit_undo.json
+
+# macOS Finder metadata and editor settings
+.DS_Store
+.idea/
