@@ -13,52 +13,62 @@
     {
       "slug": "raptors",
       "title": "Raptors & Owls",
-      "blurb": "Eagles, kites, hawks, falcons, vultures and owls."
+      "blurb": "Eagles, kites, hawks, falcons, vultures and owls.",
+      "cover": "bald-eagle/bald_eagle3.jpg"
     },
     {
       "slug": "hummingbirds",
       "title": "Hummingbirds & Sunbirds",
-      "blurb": "Tiny, iridescent nectar feeders."
+      "blurb": "Tiny, iridescent nectar feeders.",
+      "cover": "allens-hummingbird/allens_hummingbird5.jpg"
     },
     {
       "slug": "waders",
       "title": "Herons, Egrets & Waders",
-      "blurb": "Long-legged birds of marshes, shores and shallow water."
+      "blurb": "Long-legged birds of marshes, shores and shallow water.",
+      "cover": "asian-openbill/asian_openbill1.jpg"
     },
     {
       "slug": "waterbirds",
       "title": "Ducks, Geese & Seabirds",
-      "blurb": "Swimmers and divers: ducks, geese, pelicans, cormorants, gulls and terns."
+      "blurb": "Swimmers and divers: ducks, geese, pelicans, cormorants, gulls and terns.",
+      "cover": "mallard/mallard2.jpg"
     },
     {
       "slug": "woodpeckers",
       "title": "Woodpeckers, Barbets & Kingfishers",
-      "blurb": "Tree-drummers, colourful barbets and sharp-billed fishers."
+      "blurb": "Tree-drummers, colourful barbets and sharp-billed fishers.",
+      "cover": "black-rumped-flameback/black_rumped_flameback2.jpg"
     },
     {
       "slug": "corvids",
       "title": "Crows, Jays & Treepies",
-      "blurb": "Clever, bold members of the crow family."
+      "blurb": "Clever, bold members of the crow family.",
+      "cover": "california-scrub-jay/california_scrub_jay3.jpg"
     },
     {
       "slug": "doves-parrots",
       "title": "Doves, Parrots, Cuckoos & Gamebirds",
-      "blurb": "Pigeons and doves, parakeets, cuckoos, peafowl, quail and turkeys."
+      "blurb": "Pigeons and doves, parakeets, cuckoos, peafowl, quail and turkeys.",
+      "cover": "asian-koel/asian_koel1.jpg"
     },
     {
       "slug": "finches",
       "title": "Finches, Sparrows & Cardinals",
-      "blurb": "Seed-eaters of gardens, grasslands and hedgerows."
+      "blurb": "Seed-eaters of gardens, grasslands and hedgerows.",
+      "cover": "fox-sparrow/fox_sparrow3.jpg"
     },
     {
       "slug": "orioles",
       "title": "Orioles, Blackbirds & Starlings",
-      "blurb": "Bright orioles, blackbirds, meadowlarks, starlings and mynas."
+      "blurb": "Bright orioles, blackbirds, meadowlarks, starlings and mynas.",
+      "cover": "black-hooded-oriole/black_hooded_oriole5.jpg"
     },
     {
       "slug": "songbirds",
       "title": "Flycatchers, Thrushes & Songbirds",
-      "blurb": "Bluebirds, robins, flycatchers, wrens, warblers and other small songbirds."
+      "blurb": "Bluebirds, robins, flycatchers, wrens, warblers and other small songbirds.",
+      "cover": "bengal-bushlark/bengal_bushlark2.jpg"
     }
   ],
   "species": {
@@ -612,12 +622,7 @@
     "grey-headed-swamphen/grey_headed_swamphen1.jpg",
     "eurasian-hoopoe/eurasian_hoopoe1.jpg",
     "citrine-wagtail/citrine_wagtail1.jpg",
-    {
-      "file": "spotted-owlet/spotted_owlet6.jpg",
-      "fill": true
-    },
-    "bengal-bushlark/bengal_bushlark2.jpg",
-    "asian-openbill/asian_openbill1.jpg",
+    "spotted-owlet/spotted_owlet6.jpg",
     {
       "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher1.jpg",
       "fill": true
@@ -630,11 +635,7 @@
     },
     "greater-coucal/greater_coucal5.jpg",
     "black-rumped-flameback/black_rumped_flameback2.jpg",
-    "lineated-barbet/lineated_barbet4.jpg",
     "white-throated-kingfisher/white_throated_kingfisher8.jpg",
-    "asian-koel/asian_koel7.jpg",
-    "asian-koel/asian_koel8.jpg",
-    "grey-heron/grey_heron1.jpg",
     "grey-heron/grey_heron2.jpg",
     "rufous-woodpecker/rufous_woodpecker1.jpg",
     "bronze-winged-jacana/bronze_winged_jacana1.jpg",
@@ -642,13 +643,9 @@
     "bald-eagle/bald_eagle3.jpg",
     "golden-eagle/golden_eagle3.jpg",
     "snowy-owl/snowy_owl1.jpg",
-    "dark-morph-red-tailed-hawk/dark_morph_red_tailed_hawk2.jpg",
-    "siberian-stonechat/siberian_stonechat1.jpg",
     "long-tailed-shrike/long_tailed_shrike1.jpg",
     "asian-koel/asian_koel6.jpg",
     "black-naped-oriole/black_naped_oriole3.jpg",
-    "yellow-footed-green-pigeon/yellow_footed_green_pigeon1.jpg",
-    "common-myna/common_myna3.jpg",
     "allens-hummingbird/allens_hummingbird5.jpg",
     "annas-hummingbird/annas_hummingbird5.jpg",
     "lineated-barbet/lineated_barbet3.jpg",
@@ -656,7 +653,6 @@
     "white-crowned-sparrow/white_crowned_sparrow1.jpg",
     "blue-throated-barbet/blue_throated_barbet4.jpg",
     "painted-stork/painted_stork2.jpg",
-    "black-drongo/black_drongo1.jpg",
     "black-drongo/black_drongo3.jpg",
     "asian-koel/asian_koel1.jpg",
     "eurasian-collared-dove/eurasian_collared_dove1.jpg",
@@ -667,10 +663,7 @@
     "java-sparrow/java_sparrow4.jpg",
     "black-hooded-oriole/black_hooded_oriole5.jpg",
     "western-bluebird/western_bluebird7.jpg",
-    "western-bluebird/western_bluebird11.jpg",
-    "rock-dove/rock_dove2.jpg",
     "lesser-goldfinch/lesser_goldfinch3.jpg",
-    "lesser-goldfinch/lesser_goldfinch4.jpg",
     "yellow-billed-cardinal/yellow_billed_cardinal1.jpg",
     "mallard/mallard2.jpg",
     "black-phoebe/black_phoebe1.jpg",
@@ -679,22 +672,18 @@
     "indian-peafowl/indian_peafowl3.jpg",
     "indian-peafowl/indian_peafowl4.jpg",
     "muscovy-duck/muscovy_duck1.jpg",
-    "painted-stork/painted_stork3.jpg",
     "common-myna/common_myna1.jpg",
     "fox-sparrow/fox_sparrow3.jpg",
     "white-tailed-kite/white_tailed_kite2.jpg",
     "black-hooded-oriole/black_hooded_oriole7.jpg",
     "bald-eagle/bald_eagle2.jpg",
-    "golden-eagle/golden_eagle4.jpg",
     "western-bluebird/western_bluebird10.jpg",
     "european-starling/european_starling3.jpg",
     "purple-sunbird/purple_sunbird2.jpg",
     "red-crested-cardinal/red_crested_cardinal2.jpg",
     "red-vented-bulbul/red_vented_bulbul4.jpg",
     "rufous-treepie/rufous_treepie3.jpg",
-    "rufous-treepie/rufous_treepie4.jpg",
     "sandhill-crane/sandhill_crane2.jpg",
-    "canada-goose/canada_goose2.jpg",
     "snowy-owl/snowy_owl2.jpg",
     "black-rumped-flameback/black_rumped_flameback3.jpg"
   ],
