@@ -5,6 +5,8 @@ Local drag-and-drop editor for the photo order (never published, nothing changes
     python3 scripts/edit_site.py            # then use the browser tab it opens; Ctrl+C to stop
 
 Serves the site at http://localhost:8800 with an edit bar on the pages. There you can:
+  * bird-group pages / All Species: click "Home" on a photo to add it to the end of the home page;
+    photos already on the home page show a green "✓ Home" (click it to take the photo off again).
   * bird-group pages / All Species: drag a photo onto another one of the same species to
     move it there; drop it onto the large photo, or click "make large" on a photo, to make it the
     species' large ("lead") photo. A chosen large photo stays large when photos are added or
@@ -14,7 +16,8 @@ Serves the site at http://localhost:8800 with an edit bar on the pages. There yo
     species' remaining photos are renumbered 1..n (links and thumbnails updated). Photos used
     by a hand-written page (e.g. catalog.html) can't be deleted here. "Undo delete" in the edit
     bar reverses the most recent delete (repeatable), including the renumbering.
-  * home page: drag photos to reorder them.
+  * home page: drag photos to reorder them; "✕ Remove" takes a photo off the home page (it stays
+    on the bird-group and All Species pages).
 Each change is saved to assets/data/photos.json, the site is rebuilt (scripts/build_site.py)
 and the page reloads. Review and commit the changes as usual.
 """
@@ -61,6 +64,18 @@ EDITOR_CSS = """
 #edit-undo { margin-right: 14px; border: 0; border-radius: 4px; padding: 4px 10px; background: #111; color: #fff;
   font: 600 12px/1.4 -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer; }
 #edit-undo:hover { background: #333; }
+.edit-home { position: absolute; top: 6px; right: 42px; z-index: 5; height: 30px; border-radius: 15px; border: 0; padding: 0 10px;
+  background: rgba(0,0,0,.65); color: #fff; font: 600 12px/30px -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer;
+  opacity: 0; transition: opacity .15s, background .15s; }
+.ph:hover .edit-home, .edit-home:focus { opacity: 1; }
+.edit-home:hover { background: #c8953c; color: #111; }
+.edit-home.on { opacity: 1; background: #2e7d32; color: #fff; }
+.edit-home.on:hover { background: #b3261e; }
+.edit-home-off { position: absolute; top: 8px; right: 8px; z-index: 6; height: 30px; border-radius: 15px; border: 0; padding: 0 10px;
+  background: rgba(0,0,0,.7); color: #fff; font: 600 12px/30px -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer;
+  opacity: 0; transition: opacity .15s, background .15s; }
+.gallery-item:hover .edit-home-off, .edit-home-off:focus { opacity: 1; }
+.edit-home-off:hover { background: #b3261e; }
 """
 
 EDITOR_JS = r"""
@@ -127,17 +142,36 @@ EDITOR_JS = r"""
     return files;
   }
 
+  var button = function (cls, html, title, onClick) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.title = title; b.innerHTML = html;
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); onClick(); });   // not the lightbox
+    return b;
+  };
+  // the editor's state: deletes that can be undone, photos on the home page
+  var state = fetch('/__edit/state').then(function (r) { return r.json(); });
+
   var cards = document.querySelectorAll('.species-cards .card');
   if (cards.length) {
-    bar.innerHTML = 'EDIT MODE &mdash; drag a photo onto another of the same species to move it there; ' +
+    bar.innerHTML = 'EDIT MODE &mdash; click &#127968; Home on a photo to put it on (or take it off) the home page; ' +
+                    'drag a photo onto another of the same species to move it there; ' +
                     'drop it on the large photo (or click &#9733;) to make it the large one; &#128465; deletes a photo.' +
                     '<span id="edit-status"></span>';
-    var button = function (cls, html, title, onClick) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = cls; b.title = title; b.innerHTML = html;
-      b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); onClick(); });   // not the lightbox
-      return b;
-    };
+    state.then(function (st) {
+      var onHome = {};
+      (st.home || []).forEach(function (f) { onHome[f] = true; });
+      Array.prototype.forEach.call(document.querySelectorAll('.species-cards .ph'), function (ph) {
+        var f = fileOf(ph);
+        var b = onHome[f]
+          ? button('edit-home on', '&#10003; Home', 'On the home page. Click to take it off (the photo stays here).',
+                   function () { save({ type: 'home', file: f, on: false }); })
+          : button('edit-home', '&#127968; Home', 'Add this photo to the end of the home page',
+                   function () { save({ type: 'home', file: f, on: true }); });
+        ph.appendChild(b);
+      });
+      var n = (st.home || []).length;
+      status(n + ' photo' + (n === 1 ? '' : 's') + ' on the home page');
+    });
     Array.prototype.forEach.call(cards, function (card) {
       var photos = card.querySelectorAll('.ph');
       Array.prototype.forEach.call(photos, function (ph) {
@@ -169,9 +203,15 @@ EDITOR_JS = r"""
       sortable(card.querySelector('.photos'), '.ph', handler);
     });
   } else if (document.querySelector('#gallery.gallery--home')) {
-    bar.innerHTML = 'EDIT MODE &mdash; drag photos to reorder the home page. ' +
+    bar.innerHTML = 'EDIT MODE &mdash; drag photos to reorder the home page; &#10005; takes a photo off the home page ' +
+                    '(it stays on the species pages). Add photos from All Species. ' +
                     '(Portraits shown uncropped stay in the block at the bottom.)<span id="edit-status"></span>';
     var grid = document.querySelector('#gallery.gallery--home .container-fluid > .row');
+    Array.prototype.forEach.call(grid.querySelectorAll('.gallery-item'), function (item) {
+      var f = fileOf(item);
+      if (f) item.appendChild(button('edit-home-off', '&#10005; Remove', 'Take this photo off the home page (it stays on the species pages)',
+                                     function () { save({ type: 'home', file: f, on: false }); }));
+    });
     sortable(grid, '.col-xl-3', function (dragged, target, list) {
       save({ type: 'home-order', files: moved(list, dragged, target) });
     });
@@ -181,7 +221,7 @@ EDITOR_JS = r"""
   }
 
   // "Undo delete" button, while there are deletes to undo (most recent first)
-  fetch('/__edit/state').then(function (r) { return r.json(); }).then(function (st) {
+  state.then(function (st) {
     if (!st.undo || !st.undo.length) return;
     var last = st.undo[st.undo.length - 1];
     var b = document.createElement('button');
@@ -243,6 +283,19 @@ def apply(change):
         if sorted(files) != sorted(entries):
             return "the page is out of date; reload it and try again"
         data["home"] = [entries[f] for f in files]
+    elif kind == "home":
+        file = change.get("file")
+        homes = [ref_of(e) for e in data["home"]]
+        if change.get("on"):
+            if file not in {p["file"] for p in data["photos"]}:
+                return "that photo isn't on the site any more; reload the page"
+            if file in homes:
+                return "that photo is already on the home page"
+            data["home"].append(file)          # end of the home page; drag it into place there
+        else:
+            if file not in homes:
+                return "that photo isn't on the home page any more; reload the page"
+            data["home"] = [e for e in data["home"] if ref_of(e) != file]
     else:
         return f"unknown change {kind!r}"
     store(data)
@@ -443,7 +496,8 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.send_text(EDITOR_JS, "application/javascript; charset=utf-8")
         if path == "/__edit/state":
             undo = [{"file": u["file"], "when": u["when"]} for u in load_undo()]
-            return self.send_text(json.dumps({"undo": undo}), "application/json")
+            home = [ref_of(e) for e in load()["home"]]
+            return self.send_text(json.dumps({"undo": undo, "home": home}), "application/json")
         if path == "/__edit/editor.css":
             return self.send_text(EDITOR_CSS, "text/css; charset=utf-8")
         if path == "/":

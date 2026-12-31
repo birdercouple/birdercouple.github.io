@@ -84,7 +84,7 @@
     "black-kite": {
       "name": "Black Kite",
       "group": "raptors",
-      "lead": "black-kite/black_kite5.jpg"
+      "lead": "black-kite/black_kite7.jpg"
     },
     "white-tailed-kite": {
       "name": "White-Tailed Kite",
@@ -148,7 +148,8 @@
     },
     "grey-heron": {
       "name": "Grey Heron",
-      "group": "waders"
+      "group": "waders",
+      "lead": "grey-heron/grey_heron3.jpg"
     },
     "indian-pond-heron": {
       "name": "Indian Pond-Heron",
@@ -279,7 +280,7 @@
     "blue-throated-barbet": {
       "name": "Blue-Throated Barbet",
       "group": "woodpeckers",
-      "lead": "blue-throated-barbet/blue_throated_barbet6.jpg"
+      "lead": "blue-throated-barbet/blue_throated_barbet9.jpg"
     },
     "lineated-barbet": {
       "name": "Lineated Barbet",
@@ -359,7 +360,8 @@
     },
     "yellow-footed-green-pigeon": {
       "name": "Yellow-Footed Green Pigeon",
-      "group": "doves-parrots"
+      "group": "doves-parrots",
+      "lead": "yellow-footed-green-pigeon/yellow_footed_green_pigeon3.jpg"
     },
     "rose-ringed-parakeet": {
       "name": "Rose-Ringed Parakeet",
@@ -372,7 +374,8 @@
     },
     "greater-coucal": {
       "name": "Greater Coucal",
-      "group": "doves-parrots"
+      "group": "doves-parrots",
+      "lead": "greater-coucal/greater_coucal4.jpg"
     },
     "indian-peafowl": {
       "name": "Indian Peafowl",
@@ -414,7 +417,8 @@
     },
     "java-sparrow": {
       "name": "Java Sparrow",
-      "group": "finches"
+      "group": "finches",
+      "lead": "java-sparrow/java_sparrow4.jpg"
     },
     "house-sparrow": {
       "name": "House Sparrow",
@@ -462,7 +466,7 @@
     "black-naped-oriole": {
       "name": "Black-Naped Oriole",
       "group": "orioles",
-      "lead": "black-naped-oriole/black_naped_oriole3.jpg"
+      "lead": "black-naped-oriole/black_naped_oriole10.jpg"
     },
     "bullocks-oriole": {
       "name": "Bullock's Oriole",
@@ -521,7 +525,8 @@
     },
     "verditer-flycatcher": {
       "name": "Verditer Flycatcher",
-      "group": "songbirds"
+      "group": "songbirds",
+      "lead": "verditer-flycatcher/verditer_flycatcher3.jpg"
     },
     "black-phoebe": {
       "name": "Black Phoebe",
@@ -612,80 +617,108 @@
     "bengal-bushlark": {
       "name": "Bengal Bushlark",
       "group": "songbirds"
+    },
+    "cinereous-tit": {
+      "name": "Cinereous Tit",
+      "group": "songbirds"
+    },
+    "white-throated-fantail": {
+      "name": "White-Throated Fantail",
+      "group": "songbirds"
+    },
+    "red-whiskered-bulbul": {
+      "name": "Red-Whiskered Bulbul",
+      "group": "songbirds"
+    },
+    "shikra": {
+      "name": "Shikra",
+      "group": "raptors"
+    },
+    "chestnut-tailed-starling": {
+      "name": "Chestnut-Tailed Starling",
+      "group": "orioles"
+    },
+    "orange-breasted-green-pigeon": {
+      "name": "Orange-Breasted Green Pigeon",
+      "group": "doves-parrots",
+      "lead": "orange-breasted-green-pigeon/orange_breasted_green_pigeon2.jpg"
+    },
+    "caspian-tern": {
+      "name": "Caspian Tern",
+      "group": "waterbirds"
+    },
+    "great-cormorant": {
+      "name": "Great Cormorant",
+      "group": "waterbirds"
+    },
+    "black-naped-monarch": {
+      "name": "Black-Naped Monarch",
+      "group": "songbirds"
+    },
+    "orange-headed-thrush": {
+      "name": "Orange-Headed Thrush",
+      "group": "songbirds"
+    },
+    "indian-cormorant": {
+      "name": "Indian Cormorant",
+      "group": "waterbirds"
+    },
+    "hermit-thrush": {
+      "name": "Hermit Thrush",
+      "group": "songbirds"
+    },
+    "fulvous-breasted-woodpecker": {
+      "name": "Fulvous-Breasted Woodpecker",
+      "group": "woodpeckers",
+      "lead": "fulvous-breasted-woodpecker/fulvous_breasted_woodpecker2.jpg"
     }
   },
   "home": [
-    "tricoloured-munia/tricoloured_munia1.jpg",
-    "spotted-owlet/spotted_owlet5.jpg",
-    "siberian-stonechat/siberian_stonechat5.jpg",
-    "painted-stork/painted_stork14.jpg",
-    "grey-headed-swamphen/grey_headed_swamphen1.jpg",
-    "eurasian-hoopoe/eurasian_hoopoe1.jpg",
-    "citrine-wagtail/citrine_wagtail1.jpg",
-    "spotted-owlet/spotted_owlet6.jpg",
-    {
-      "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher1.jpg",
-      "fill": true
-    },
-    "rufous-treepie/rufous_treepie5.jpg",
-    "black-kite/black_kite5.jpg",
-    {
-      "file": "rose-ringed-parakeet/rose_ringed_parakeet4.jpg",
-      "fill": true
-    },
-    "greater-coucal/greater_coucal5.jpg",
+    "black-hooded-oriole/black_hooded_oriole14.jpg",
     "black-rumped-flameback/black_rumped_flameback2.jpg",
-    "white-throated-kingfisher/white_throated_kingfisher8.jpg",
-    "grey-heron/grey_heron2.jpg",
-    "rufous-woodpecker/rufous_woodpecker1.jpg",
-    "bronze-winged-jacana/bronze_winged_jacana1.jpg",
-    "indian-pond-heron/indian_pond_heron2.jpg",
+    "oriental-magpie-robin/oriental_magpie_robin1.jpg",
     "bald-eagle/bald_eagle3.jpg",
-    "golden-eagle/golden_eagle3.jpg",
     "snowy-owl/snowy_owl1.jpg",
-    "long-tailed-shrike/long_tailed_shrike1.jpg",
-    "asian-koel/asian_koel6.jpg",
-    "black-naped-oriole/black_naped_oriole3.jpg",
+    "black-naped-oriole/black_naped_oriole9.jpg",
     "allens-hummingbird/allens_hummingbird5.jpg",
     "annas-hummingbird/annas_hummingbird5.jpg",
-    "lineated-barbet/lineated_barbet3.jpg",
     "white-throated-kingfisher/white_throated_kingfisher9.jpg",
-    "white-crowned-sparrow/white_crowned_sparrow1.jpg",
-    "blue-throated-barbet/blue_throated_barbet4.jpg",
-    "painted-stork/painted_stork2.jpg",
-    "black-drongo/black_drongo3.jpg",
-    "asian-koel/asian_koel1.jpg",
     "eurasian-collared-dove/eurasian_collared_dove1.jpg",
-    "oriental-magpie-robin/oriental_magpie_robin1.jpg",
     "california-scrub-jay/california_scrub_jay3.jpg",
-    "california-scrub-jay/california_scrub_jay5.jpg",
     "white-crowned-sparrow/white_crowned_sparrow2.jpg",
     "java-sparrow/java_sparrow4.jpg",
-    "black-hooded-oriole/black_hooded_oriole5.jpg",
-    "western-bluebird/western_bluebird7.jpg",
-    "lesser-goldfinch/lesser_goldfinch3.jpg",
     "yellow-billed-cardinal/yellow_billed_cardinal1.jpg",
     "mallard/mallard2.jpg",
     "black-phoebe/black_phoebe1.jpg",
-    "spotted-towhee/spotted_towhee3.jpg",
-    "indian-pond-heron/indian_pond_heron1.jpg",
     "indian-peafowl/indian_peafowl3.jpg",
-    "indian-peafowl/indian_peafowl4.jpg",
-    "muscovy-duck/muscovy_duck1.jpg",
-    "common-myna/common_myna1.jpg",
-    "fox-sparrow/fox_sparrow3.jpg",
     "white-tailed-kite/white_tailed_kite2.jpg",
-    "black-hooded-oriole/black_hooded_oriole7.jpg",
+    "asian-koel/asian_koel6.jpg",
+    "double-crested-cormorant/double_crested_cormorant1.jpg",
+    "great-egret/great_egret1.jpg",
+    "lineated-barbet/lineated_barbet4.jpg",
+    "northern-flicker/northern_flicker1.jpg",
+    "red-tailed-hawk/red_tailed_hawk2.jpg",
+    "red-crested-cardinal/red_crested_cardinal1.jpg",
+    "sandhill-crane/sandhill_crane1.jpg",
+    "american-white-pelican/american_white_pelican1.jpg",
+    "snowy-egret/snowy_egret1.jpg",
+    "spotted-towhee/spotted_towhee1.jpg",
+    "black-kite/black_kite8.jpg",
+    "blue-throated-barbet/blue_throated_barbet7.jpg",
+    "painted-stork/painted_stork19.jpg",
+    "spotted-owlet/spotted_owlet5.jpg",
     "bald-eagle/bald_eagle2.jpg",
-    "western-bluebird/western_bluebird10.jpg",
+    "orange-breasted-green-pigeon/orange_breasted_green_pigeon1.jpg",
     "european-starling/european_starling3.jpg",
-    "purple-sunbird/purple_sunbird2.jpg",
-    "red-crested-cardinal/red_crested_cardinal2.jpg",
     "red-vented-bulbul/red_vented_bulbul4.jpg",
     "rufous-treepie/rufous_treepie3.jpg",
-    "sandhill-crane/sandhill_crane2.jpg",
-    "snowy-owl/snowy_owl2.jpg",
-    "black-rumped-flameback/black_rumped_flameback3.jpg"
+    "great-blue-heron/great_blue_heron3.jpg",
+    "greater-coucal/greater_coucal3.jpg",
+    "red-shouldered-hawk/red_shouldered_hawk6.jpg",
+    "stellers-jay/stellers_jay1.jpg",
+    "western-bluebird/western_bluebird1.jpg",
+    "verditer-flycatcher/verditer_flycatcher2.jpg",
+    "yellow-footed-green-pigeon/yellow_footed_green_pigeon3.jpg"
   ],
   "photos": [
     {
@@ -789,6 +822,10 @@
       "caption": "American White Pelican, Jul 2021"
     },
     {
+      "file": "american-white-pelican/american_white_pelican4.jpg",
+      "caption": "American White Pelican, Aug 2024"
+    },
+    {
       "file": "annas-hummingbird/annas_hummingbird2.jpg",
       "caption": "Anna's Hummingbird, UCSC Arboretum, Santa Cruz, May 2021"
     },
@@ -885,6 +922,10 @@
       "caption": "Asian Pied Starling, Rabindra Sarobar, Kolkata, India, Dec 2021"
     },
     {
+      "file": "asian-pied-starling/asian_pied_starling2.jpg",
+      "caption": "Asian Pied Starling, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
       "file": "bald-eagle/bald_eagle1.jpg",
       "caption": "Bald Eagle, Northwest Trek Wildlife Park, Eatonville, WA, June 2025"
     },
@@ -933,6 +974,18 @@
     {
       "file": "black-kite/black_kite5.jpg",
       "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "black-kite/black_kite6.jpg",
+      "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-kite/black_kite7.jpg",
+      "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-kite/black_kite8.jpg",
+      "caption": "Black Kite, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "black-phoebe/black_phoebe1.jpg",
@@ -991,6 +1044,22 @@
       "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2021"
     },
     {
+      "file": "black-hooded-oriole/black_hooded_oriole11.jpg",
+      "caption": "Black-Hooded Oriole (immature), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole12.jpg",
+      "caption": "Black-Hooded Oriole (immature), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole13.jpg",
+      "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-hooded-oriole/black_hooded_oriole14.jpg",
+      "caption": "Black-Hooded Oriole, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
       "file": "black-naped-oriole/black_naped_oriole1.jpg",
       "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
@@ -1000,6 +1069,38 @@
     },
     {
       "file": "black-naped-oriole/black_naped_oriole3.jpg",
+      "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole4.jpg",
+      "caption": "Black-Naped Oriole (immature), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole5.jpg",
+      "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole6.jpg",
+      "caption": "Black-Naped Oriole (immature), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole7.jpg",
+      "caption": "Black-Naped Oriole (immature), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole8.jpg",
+      "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole9.jpg",
+      "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole10.jpg",
+      "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-oriole/black_naped_oriole11.jpg",
       "caption": "Black-Naped Oriole, Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
     {
@@ -1019,6 +1120,10 @@
       "file": "black-rumped-flameback/black_rumped_flameback4.jpg",
       "caption": "Black-Rumped Flameback, Rabindra Sarobar, Kolkata, India, Nov 2026",
       "crop": "12%"
+    },
+    {
+      "file": "black-rumped-flameback/black_rumped_flameback5.jpg",
+      "caption": "Black-Rumped Flameback, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "blue-throated-barbet/blue_throated_barbet1.jpg",
@@ -1043,6 +1148,18 @@
     {
       "file": "blue-throated-barbet/blue_throated_barbet6.jpg",
       "caption": "Blue-Throated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "blue-throated-barbet/blue_throated_barbet7.jpg",
+      "caption": "Blue-Throated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "blue-throated-barbet/blue_throated_barbet8.jpg",
+      "caption": "Blue-Throated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "blue-throated-barbet/blue_throated_barbet9.jpg",
+      "caption": "Blue-Throated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "blyth-paradise-flycatcher/blyth_paradise_flycatcher2.jpg",
@@ -1155,6 +1272,10 @@
       "caption": "Common Myna, Rabindra Sarobar, Kolkata, India, Jan 2025"
     },
     {
+      "file": "common-myna/common_myna4.jpg",
+      "caption": "Common Myna, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
       "file": "common-raven/common_raven1.jpg",
       "caption": "Common Raven, Grand Canyon National Park, AZ"
     },
@@ -1173,6 +1294,14 @@
     {
       "file": "coppersmith-barbet/coppersmith_barbet2.jpg",
       "caption": "Coppersmith Barbet"
+    },
+    {
+      "file": "coppersmith-barbet/coppersmith_barbet3.jpg",
+      "caption": "Coppersmith Barbet, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "coppersmith-barbet/coppersmith_barbet4.jpg",
+      "caption": "Coppersmith Barbet, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "dark-morph-red-tailed-hawk/dark_morph_red_tailed_hawk1.jpg",
@@ -1302,20 +1431,20 @@
     },
     {
       "file": "greater-coucal/greater_coucal1.jpg",
-      "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Dec 2021"
-    },
-    {
-      "file": "greater-coucal/greater_coucal2.jpg",
       "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India"
     },
     {
-      "file": "greater-coucal/greater_coucal3.jpg",
+      "file": "greater-coucal/greater_coucal2.jpg",
       "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Nov 2026"
     },
     {
-      "file": "greater-coucal/greater_coucal4.jpg",
+      "file": "greater-coucal/greater_coucal3.jpg",
       "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Nov 2026",
       "crop": "8%"
+    },
+    {
+      "file": "greater-coucal/greater_coucal4.jpg",
+      "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Nov 2026"
     },
     {
       "file": "greater-coucal/greater_coucal5.jpg",
@@ -1323,10 +1452,6 @@
     },
     {
       "file": "greater-coucal/greater_coucal6.jpg",
-      "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Nov 2026"
-    },
-    {
-      "file": "greater-coucal/greater_coucal7.jpg",
       "caption": "Greater Coucal, Rabindra Sarobar, Kolkata, India, Nov 2026"
     },
     {
@@ -1348,6 +1473,18 @@
     {
       "file": "grey-heron/grey_heron2.jpg",
       "caption": "Grey Heron and Indian Cormorant, Rabindra Sarobar, Kolkata, India, Oct 2025"
+    },
+    {
+      "file": "grey-heron/grey_heron3.jpg",
+      "caption": "Grey Heron, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "grey-heron/grey_heron4.jpg",
+      "caption": "Grey Heron, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "grey-heron/grey_heron5.jpg",
+      "caption": "Grey Heron, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "hooded-oriole/hooded_oriole1.jpg",
@@ -1385,6 +1522,10 @@
     {
       "file": "indian-peafowl/indian_peafowl4.jpg",
       "caption": "Indian Peafowl, Maui's Garden of Eden, Hawaii, Jan 2016"
+    },
+    {
+      "file": "indian-peafowl/indian_peafowl5.jpg",
+      "caption": "Indian Peafowl, Aug 2024"
     },
     {
       "file": "indian-pond-heron/indian_pond_heron1.jpg",
@@ -1464,6 +1605,14 @@
     },
     {
       "file": "lineated-barbet/lineated_barbet6.jpg",
+      "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "lineated-barbet/lineated_barbet7.jpg",
+      "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "lineated-barbet/lineated_barbet8.jpg",
       "caption": "Lineated Barbet, Rabindra Sarobar, Kolkata, India, May 2024"
     },
     {
@@ -1565,8 +1714,32 @@
       "caption": "Oriental Darter"
     },
     {
+      "file": "oriental-darter/oriental_darter3.jpg",
+      "caption": "Oriental Darter, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
       "file": "oriental-magpie-robin/oriental_magpie_robin1.jpg",
       "caption": "Oriental Magpie-Robin, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "oriental-magpie-robin/oriental_magpie_robin2.jpg",
+      "caption": "Oriental Magpie-Robin (female), Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "oriental-magpie-robin/oriental_magpie_robin3.jpg",
+      "caption": "Oriental Magpie-Robin, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "oriental-magpie-robin/oriental_magpie_robin4.jpg",
+      "caption": "Oriental Magpie-Robin, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "oriental-magpie-robin/oriental_magpie_robin5.jpg",
+      "caption": "Oriental Magpie-Robin (female), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "oriental-magpie-robin/oriental_magpie_robin6.jpg",
+      "caption": "Oriental Magpie-Robin, Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
     {
       "file": "pacific-golden-plover/pacific_golden_plover1.jpg",
@@ -1627,6 +1800,26 @@
     {
       "file": "painted-stork/painted_stork14.jpg",
       "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Nov 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork15.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "painted-stork/painted_stork16.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork17.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork18.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "painted-stork/painted_stork19.jpg",
+      "caption": "Painted Stork, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "peregrine-falcon/peregrine_falcon1.jpg",
@@ -1757,6 +1950,10 @@
       "caption": "Rose-Ringed Parakeet, Rabindra Sarobar, Kolkata, India, Jan 2024"
     },
     {
+      "file": "rose-ringed-parakeet/rose_ringed_parakeet7.jpg",
+      "caption": "Rose-Ringed Parakeet, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
       "file": "rufous-treepie/rufous_treepie1.jpg",
       "caption": "Rufous Treepie, Rabindra Sarobar, Kolkata, India, Dec 2021",
       "crop": "15%"
@@ -1786,6 +1983,10 @@
     {
       "file": "rufous-woodpecker/rufous_woodpecker1.jpg",
       "caption": "Rufous Woodpecker, Rabindra Sarobar, Kolkata, India, Oct 2025"
+    },
+    {
+      "file": "rufous-woodpecker/rufous_woodpecker2.jpg",
+      "caption": "Rufous Woodpecker, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "saffron-finch/saffron_finch1.jpg",
@@ -1961,6 +2162,14 @@
       "caption": "Verditer Flycatcher, Rabindra Sarobar, Kolkata, India, Dec 2024"
     },
     {
+      "file": "verditer-flycatcher/verditer_flycatcher2.jpg",
+      "caption": "Verditer Flycatcher, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "verditer-flycatcher/verditer_flycatcher3.jpg",
+      "caption": "Verditer Flycatcher, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
       "file": "warbling-white-eye/warbling_white_eye1.jpg",
       "caption": "Warbling White-Eye, Kona Farmers Market, Kailua-Kona, Hawaii"
     },
@@ -2097,6 +2306,14 @@
       "caption": "White-Throated Kingfisher, Rabindra Sarobar, Kolkata, India, May 2024"
     },
     {
+      "file": "white-throated-kingfisher/white_throated_kingfisher10.jpg",
+      "caption": "White-Throated Kingfisher, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
+      "file": "white-throated-kingfisher/white_throated_kingfisher11.jpg",
+      "caption": "White-Throated Kingfisher, Rabindra Sarobar, Kolkata, India, May 2024"
+    },
+    {
       "file": "wild-turkey/wild_turkey1.jpg",
       "caption": "Wild Turkey"
     },
@@ -2131,6 +2348,14 @@
     {
       "file": "yellow-footed-green-pigeon/yellow_footed_green_pigeon2.jpg",
       "caption": "Yellow-Footed Green Pigeon"
+    },
+    {
+      "file": "yellow-footed-green-pigeon/yellow_footed_green_pigeon3.jpg",
+      "caption": "Yellow-Footed Green Pigeon, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "yellow-footed-green-pigeon/yellow_footed_green_pigeon4.jpg",
+      "caption": "Yellow-Footed Green Pigeon, Rabindra Sarobar, Kolkata, India, Dec 2026"
     },
     {
       "file": "zebra-dove/zebra_dove1.jpg",
@@ -2203,6 +2428,86 @@
     {
       "file": "white-wagtail/white_wagtail2.jpg",
       "caption": "White Wagtail, Baruipur Birding Place, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "cinereous-tit/cinereous_tit1.jpg",
+      "caption": "Cinereous Tit, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "cinereous-tit/cinereous_tit2.jpg",
+      "caption": "Cinereous Tit, Rabindra Sarobar, Kolkata, India, Dec 2024"
+    },
+    {
+      "file": "white-throated-fantail/white_throated_fantail1.jpg",
+      "caption": "White-Throated Fantail, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "red-whiskered-bulbul/red_whiskered_bulbul1.jpg",
+      "caption": "Red-Whiskered Bulbul, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "shikra/shikra1.jpg",
+      "caption": "Shikra, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "chestnut-tailed-starling/chestnut_tailed_starling1.jpg",
+      "caption": "Chestnut-Tailed Starling, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "orange-breasted-green-pigeon/orange_breasted_green_pigeon1.jpg",
+      "caption": "Orange-Breasted Green Pigeon, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "orange-breasted-green-pigeon/orange_breasted_green_pigeon2.jpg",
+      "caption": "Orange-Breasted Green Pigeon, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "caspian-tern/caspian_tern1.jpg",
+      "caption": "Caspian Tern, Ed Levin County Park, Milpitas, June 2024"
+    },
+    {
+      "file": "great-cormorant/great_cormorant1.jpg",
+      "caption": "Great Cormorant, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "great-cormorant/great_cormorant2.jpg",
+      "caption": "Great Cormorant, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-monarch/black_naped_monarch1.jpg",
+      "caption": "Black-Naped Monarch (female), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-monarch/black_naped_monarch2.jpg",
+      "caption": "Black-Naped Monarch (female), Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "black-naped-monarch/black_naped_monarch3.jpg",
+      "caption": "Black-Naped Monarch, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "orange-headed-thrush/orange_headed_thrush1.jpg",
+      "caption": "Orange-Headed Thrush, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "indian-cormorant/indian_cormorant1.jpg",
+      "caption": "Indian Cormorant, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "hermit-thrush/hermit_thrush1.jpg",
+      "caption": "Hermit Thrush, Dec 2024"
+    },
+    {
+      "file": "fulvous-breasted-woodpecker/fulvous_breasted_woodpecker1.jpg",
+      "caption": "Fulvous-Breasted Woodpecker, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "fulvous-breasted-woodpecker/fulvous_breasted_woodpecker2.jpg",
+      "caption": "Fulvous-Breasted Woodpecker, Rabindra Sarobar, Kolkata, India, Dec 2026"
+    },
+    {
+      "file": "fulvous-breasted-woodpecker/fulvous_breasted_woodpecker3.jpg",
+      "caption": "Fulvous-Breasted Woodpecker, Rabindra Sarobar, Kolkata, India, Dec 2024"
     }
   ]
 }
