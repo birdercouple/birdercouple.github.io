@@ -7,6 +7,8 @@ Local drag-and-drop editor for the photo order (never published, nothing changes
 Serves the site at http://localhost:8800 with an edit bar on the pages. There you can:
   * bird-group pages / All Species: click "Home" on a photo to add it to the end of the home page;
     photos already on the home page show a green "✓ Home" (click it to take the photo off again).
+    "Cover" makes a photo its bird group's cover on the Bird Groups page (gallery.html); the
+    current cover shows a blue "✓ Cover".
   * bird-group pages / All Species: drag a photo onto another one of the same species to
     move it there; drop it onto the large photo, or click "make large" on a photo, to make it the
     species' large ("lead") photo. A chosen large photo stays large when photos are added or
@@ -14,7 +16,7 @@ Serves the site at http://localhost:8800 with an edit bar on the pages. There yo
   * bird-group pages / All Species: click the trash button on a photo to delete it. It is moved
     to the macOS Trash (recoverable), removed from photos.json and the home page, and the
     species' remaining photos are renumbered 1..n (links and thumbnails updated). Photos used
-    by a hand-written page (e.g. catalog.html) can't be deleted here. "Undo delete" in the edit
+    by a hand-written part of a page (e.g. the index.html hero) can't be deleted here. "Undo delete" in the edit
     bar reverses the most recent delete (repeatable), including the renumbering.
   * home page: drag photos to reorder them; "✕ Remove" takes a photo off the home page (it stays
     on the bird-group and All Species pages).
@@ -76,6 +78,12 @@ EDITOR_CSS = """
   opacity: 0; transition: opacity .15s, background .15s; }
 .gallery-item:hover .edit-home-off, .edit-home-off:focus { opacity: 1; }
 .edit-home-off:hover { background: #b3261e; }
+.edit-cover { position: absolute; bottom: 6px; left: 6px; z-index: 5; height: 30px; border-radius: 15px; border: 0; padding: 0 10px;
+  background: rgba(0,0,0,.65); color: #fff; font: 600 12px/30px -apple-system, BlinkMacSystemFont, sans-serif; cursor: pointer;
+  opacity: 0; transition: opacity .15s, background .15s; }
+.ph:hover .edit-cover, .edit-cover:focus { opacity: 1; }
+.edit-cover:hover { background: #c8953c; color: #111; }
+.edit-cover.on { opacity: 1; background: #1565c0; color: #fff; cursor: default; }
 """
 
 EDITOR_JS = r"""
@@ -154,6 +162,7 @@ EDITOR_JS = r"""
   var cards = document.querySelectorAll('.species-cards .card');
   if (cards.length) {
     bar.innerHTML = 'EDIT MODE &mdash; click &#127968; Home on a photo to put it on (or take it off) the home page; ' +
+                    '&#128444; Cover makes it its bird group\'s photo on the Bird Groups page; ' +
                     'drag a photo onto another of the same species to move it there; ' +
                     'drop it on the large photo (or click &#9733;) to make it the large one; &#128465; deletes a photo.' +
                     '<span id="edit-status"></span>';
@@ -168,6 +177,15 @@ EDITOR_JS = r"""
           : button('edit-home', '&#127968; Home', 'Add this photo to the end of the home page',
                    function () { save({ type: 'home', file: f, on: true }); });
         ph.appendChild(b);
+        var g = (st.group_of || {})[f.split('/')[0]], title = (st.group_titles || {})[g] || g;
+        if (g && (st.covers || {})[g] === f) {
+          ph.appendChild(button('edit-cover on', '&#10003; Cover', 'The cover of ' + title + ' on the Bird Groups page. ' +
+                                'To change it, click Cover on another photo of this group.',
+                                function () { status('This is already the cover of ' + title); }));
+        } else if (g) {
+          ph.appendChild(button('edit-cover', '&#128444; Cover', 'Make this the cover of ' + title + ' on the Bird Groups page',
+                                function () { save({ type: 'cover', group: g, file: f }); }));
+        }
       });
       var n = (st.home || []).length;
       status(n + ' photo' + (n === 1 ? '' : 's') + ' on the home page');
@@ -296,6 +314,16 @@ def apply(change):
             if file not in homes:
                 return "that photo isn't on the home page any more; reload the page"
             data["home"] = [e for e in data["home"] if ref_of(e) != file]
+    elif kind == "cover":
+        group = next((g for g in data["groups"] if g["slug"] == change.get("group")), None)
+        file = change.get("file")
+        if group is None:
+            return f"unknown bird group {change.get('group')!r}"
+        if file not in {p["file"] for p in data["photos"]}:
+            return "that photo isn't on the site any more; reload the page"
+        if data["species"].get(file.split("/")[0], {}).get("group") != group["slug"]:
+            return f"that photo isn't in {group['title']}"
+        group["cover"] = file
     else:
         return f"unknown change {kind!r}"
     store(data)
@@ -304,6 +332,20 @@ def apply(change):
 
 def generated_pages(data):
     return {f'{g["slug"]}.html' for g in data["groups"]} | {"species.html", "gallery.html", "README.html"}
+
+
+def current_covers(data):
+    """{group slug: cover photo} as shown on gallery.html: the pinned "cover", else what the build picked."""
+    covers = {g["slug"]: g["cover"] for g in data["groups"] if g.get("cover")}
+    path = os.path.join(SITE, "gallery.html")
+    if os.path.exists(path):
+        text = open(path, encoding="utf-8").read()
+        stems = {os.path.splitext(p["file"])[0]: p["file"] for p in data["photos"]}
+        for g, stem in re.findall(r'<a href="([a-z-]+)\.html" class="group-card">\s*<img src="assets/img/'
+                                  r'(?:thumbs/)?gallery/([^"]+)\.\w+"', text):
+            if g not in covers and stem in stems:
+                covers[g] = stems[stem]
+    return covers
 
 
 def hand_written(data):
@@ -315,6 +357,10 @@ def hand_written(data):
         if fn == "index.html" and '<section id="gallery"' in text:     # its photo grid is generated
             a = text.index('<section id="gallery"')
             b = text.index("</section><!-- End Gallery Section -->")
+            text = text[:a] + text[b:]
+        if fn == "catalog.html" and '<section id="services"' in text:    # its species tile grid is generated
+            a = text.index('<section id="services"')
+            b = text.index("</section><!-- End Services Section -->")
             text = text[:a] + text[b:]
         yield fn, text
 
@@ -338,7 +384,7 @@ def ref_of(e):
 
 def rename_photos(data, rename):
     """Rename photo files (old -> new, e.g. "slug/x3.jpg" -> "slug/x2.jpg") everywhere: on disk, their
-    thumbnails, photos.json (photos, home, lead, cover) and links on hand-written pages."""
+    thumbnails, photos.json (photos, home, lead, catalog, cover) and links on hand-written pages."""
     if not rename:
         return
     for old in rename:                                   # two steps, so 3->2 and 2->1 can't collide
@@ -355,8 +401,9 @@ def rename_photos(data, rename):
         p["file"] = new_of(p["file"])
     data["home"] = [new_of(e) if isinstance(e, str) else {**e, "file": new_of(e["file"])} for e in data["home"]]
     for info in data["species"].values():
-        if info.get("lead"):
-            info["lead"] = new_of(info["lead"])
+        for key in ("lead", "catalog"):
+            if info.get(key):
+                info[key] = new_of(info[key])
     for g in data["groups"]:
         if g.get("cover"):
             g["cover"] = new_of(g["cover"])
@@ -390,6 +437,7 @@ def delete_photo(data, file):
         "home": data["home"][homes.index(file)] if file in homes else None,
         "home_index": homes.index(file) if file in homes else None,
         "lead": data["species"].get(slug, {}).get("lead") == file,
+        "catalog": data["species"].get(slug, {}).get("catalog") == file,
         "covers": [g["slug"] for g in data["groups"] if g.get("cover") == file],
         "when": time.strftime("%Y-%m-%d %H:%M:%S"),
     }
@@ -409,6 +457,8 @@ def delete_photo(data, file):
     data["home"] = [e for e in data["home"] if ref_of(e) != file]
     if undo["lead"]:
         del data["species"][slug]["lead"]
+    if undo["catalog"]:
+        del data["species"][slug]["catalog"]
     for g in data["groups"]:
         if g.get("cover") == file:
             del g["cover"]
@@ -462,6 +512,8 @@ def undo_delete(data):
         data["home"].insert(min(u["home_index"], len(data["home"])), u["home"])
     if u["lead"] and slug in data["species"]:
         data["species"][slug]["lead"] = file
+    if u.get("catalog") and slug in data["species"]:
+        data["species"][slug]["catalog"] = file
     for g in data["groups"]:
         if g["slug"] in u["covers"]:
             g["cover"] = file
@@ -496,8 +548,13 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return self.send_text(EDITOR_JS, "application/javascript; charset=utf-8")
         if path == "/__edit/state":
             undo = [{"file": u["file"], "when": u["when"]} for u in load_undo()]
-            home = [ref_of(e) for e in load()["home"]]
-            return self.send_text(json.dumps({"undo": undo, "home": home}), "application/json")
+            data = load()
+            home = [ref_of(e) for e in data["home"]]
+            return self.send_text(json.dumps({
+                "undo": undo, "home": home, "covers": current_covers(data),
+                "group_of": {slug: info["group"] for slug, info in data["species"].items()},
+                "group_titles": {g["slug"]: g["title"] for g in data["groups"]},
+            }), "application/json")
         if path == "/__edit/editor.css":
             return self.send_text(EDITOR_CSS, "text/css; charset=utf-8")
         if path == "/":

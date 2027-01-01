@@ -9,6 +9,7 @@ Generates (overwrites):
     <group>.html              one page per bird group, photos grouped by species
     species.html              every species A-Z
     index.html                only the photo grid + nav; the rest of the page is hand-edited
+    catalog.html              only the A-Z species tile grid; the rest of the page is hand-edited
 and refreshes the top navigation menu on every other .html page.
 
 Adding a photo:
@@ -21,6 +22,8 @@ Adding a photo:
 Photos of a species appear in the order they're listed in "photos". When a species card
 shows one photo large, it is the species' optional "lead" (e.g. "lead": "american-robin/
 american_robin4.jpg" in its "species" entry), else a home-page photo, else the first landscape.
+catalog.html shows that same photo per species, unless the species has an optional "catalog"
+entry naming a different one (e.g. "catalog": "zebra-dove/zebra_dove2.jpg").
 To rearrange photos or pick the large one by drag and drop: python3 scripts/edit_site.py
 Images found in the folders but missing from photos.json are still published (caption =
 species name) and reported, so nothing silently disappears.
@@ -405,6 +408,37 @@ def build_species_page(groups, species, photos_by_species):
                                jump + "\n" + "\n".join(out)))
 
 
+def catalog_photo(info, ps):
+    """The photo shown for a species on catalog.html: its optional "catalog" pick, else its lead photo."""
+    for p in ps:
+        if p["file"] == info.get("catalog"):
+            return p
+    return ps[lead_photo(ps, info)]
+
+
+def build_catalog(species, photos_by_species):
+    """Regenerate the A-Z tile grid of catalog.html; the rest of the page is hand-edited."""
+    path = os.path.join(SITE, "catalog.html")
+    s = open(path, encoding="utf-8").read()
+    slugs = sorted((x for x in species if photos_by_species.get(x)), key=lambda x: species[x]["name"].lower())
+    tiles = []
+    for slug in slugs:
+        p = catalog_photo(species[slug], photos_by_species[slug])
+        name = esc(species[slug]["name"])
+        tiles.append(f'''          <div class="col-xl-2 col-md-6 d-flex">
+            <div class="service-item position-relative">
+              <img src="{thumb_for(f"{GALLERY}/{p['file']}")}" class="img-fluid" alt="{name}" width="200" loading="lazy" decoding="async">
+              <p>{name}</p>
+            </div>
+          </div>
+''')
+    a = s.index('<div class="row gy-4">', s.index('<section id="services"'))
+    b = s.index("</section><!-- End Services Section -->", a)
+    s = s[:a] + '<div class="row gy-4">\n' + "".join(tiles) + "        </div>\n\n      </div>\n    " + s[b:]
+    write("catalog.html", s)
+    return len(slugs)
+
+
 def build_index(home):
     path = os.path.join(SITE, "index.html")
     s = open(path, encoding="utf-8").read()
@@ -559,9 +593,10 @@ def main():
     build_overview(built, {p["file"] for p, _ in home})
     build_species_page(groups, species, photos_by_species)
     build_index(home)
+    n_catalog = build_catalog(species, photos_by_species)
     refresh_nav()
 
-    print(f"Built gallery.html, species.html, index.html and {len(built)} group pages "
+    print(f"Built gallery.html, species.html, index.html, catalog.html ({n_catalog} species) and {len(built)} group pages "
           f"({len(photos)} photos, {len(photos_by_species)} species, {len(home)} on the home page).")
     for g, slugs, n in built:
         print(f"  {g['slug']}.html: {len(slugs)} species, {n} photos")
